@@ -1,0 +1,33 @@
+# 승인자 매트릭스. 역할 기반으로 먼저 만들고, 회사 확인 후 이름/그룹을 매핑한다.
+# 빈칸(TODO)이면 그 등급 작업은 승인 불가로 보고한다. agent가 이름을 지어내지 않는다.
+# 원칙: 요청자와 승인자는 같을 수 없다. L3 이상은 요청자/승인자/실행자를 분리한다.
+# 서비스 오너 승인(비즈니스 영향/시간대)과 DBA 승인(기술 안전성/복구)은 서로 대체 불가.
+
+roles:
+  dba_approver: TODO        # DBA 기술 승인자 (팀장/리드 등)
+  service_owner: TODO       # 서비스별 오너. 서비스마다 다르면 아래 by_service에 적는다
+  data_owner: TODO          # 개인정보/민감 데이터 접근 승인
+  security: TODO            # 보안 승인
+  incident_commander: TODO  # 긴급 장애 지휘
+  deputy: TODO              # 대리 승인 가능자와 조건
+
+by_service:
+  # 서비스명: { service_owner: 이름, dba_approver: 이름 }
+  TODO: {}
+
+approval_by_level:
+  L0: []                                  # 승인 불필요
+  L1: []                                  # 하고 나서 보고
+  L2: [dba_approver]
+  L3: [dba_approver, service_owner]
+  L4: [incident_commander, dba_approver]  # 긴급/비가역. 사후 리뷰 필수
+
+extra_rules:
+  permission_request: [data_owner]        # 권한 부여는 데이터 오너 승인 추가
+  personal_data_access: [data_owner, security]
+  backup_delete: [dba_approver, service_owner]
+
+approval_validity:
+  scope_bound: true      # 승인은 대상/시간대/스크립트 버전에 묶인다. 재사용 금지
+  max_valid_hours: TODO  # 승인 유효 시간
+  record_location: TODO  # 승인 기록을 남길 티켓/시스템

@@ -1,0 +1,36 @@
+# DBA 분류 체계 원본. 코드는 여기서만 추가/변경한다.
+# 형식: <갈래>-<이름>/<세부>, 승인등급은 AGENTS.md의 L0~L3
+
+branches:
+  A-asset:        # DBA skill/스크립트 자산 정리
+    owner_agent: dba-skill-librarian
+    skill: dba-script-catalog
+    record: templates/script-entry.md
+    subcategories:
+      script-register:   # 새 스크립트/skill 카탈로그 등록
+      script-explain:    # 기존 스크립트 사용법·내용 설명
+      script-review:     # 스크립트 안전성·부작용 점검
+      script-update:     # 기존 항목 수정, 폐기(deprecated)
+      skill-author:      # 새 skill/runbook 작성
+
+  B-inquiry:      # DBA 문의 knowledge/승인/필수항목
+    owner_agent: dba-inquiry-agent
+    skill: dba-inquiry-desk
+    record: templates/knowledge-entry.md
+    subcategories:
+      slow-query:        # 느린 쿼리, 실행계획, 인덱스 문의
+      schema-change:     # DDL, 인덱스 추가/삭제, 파티션
+      permission:        # 계정, 권한, 접근 요청
+      capacity:          # 용량, 증설, 비용, 스펙 변경
+      incident:          # 장애, 에러, 복제 지연, 접속 불가
+      backup-restore:    # 백업, 복구, PITR, 데이터 복원 요청
+      migration:         # 엔진 전환, 버전 업그레이드, 이관
+      general-question:  # 위 어디에도 안 맞는 DBA 문의
+
+# 경계 규칙
+boundary_rules:
+  - 문의 해결 과정에서 스크립트가 생기면 B로 시작해 A로 마감하고 양쪽에 링크한다.
+  - "이 스크립트로 장애 고쳐줘"는 incident(B)가 본체, 스크립트 설명은 부수다.
+  - "이 스크립트 문서화해줘"는 문의가 없어도 A다.
+  - 승인 요청이 포함되면 세부 분류와 별개로 승인등급을 반드시 붙인다.
+  - DBA 업무가 아니면 분류하지 않는다. 코드 없이 답한다.
